@@ -1,14 +1,19 @@
-const http = require('http');
+var http = require("http");
 
-const server = http.createServer((req, res) => {
-  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+var manejador = function(solicitud, respuesta) {
+    console.log("Recibimos una nueva petición en: " + solicitud.url);
 
-  // Esta línea está comentada. Deberías descomentarla para que funcione
-  // y cambiar el texto que se envía como respuesta.
+    respuesta.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
 
-  //res.end('Poné lo que quieras acá');
-});
+   
+    respuesta.end("Hola Mundo desde mi servidor Node.js en localhost");
+};
 
-server.listen(3000, () => {
-  console.log('Servidor escuchando en http://localhost:3000');
+
+var servidor = http.createServer(manejador);
+
+
+var puerto = 8080;
+servidor.listen(puerto, function() {
+    console.log("Servidor escuchando en http://localhost:" + puerto);
 });
