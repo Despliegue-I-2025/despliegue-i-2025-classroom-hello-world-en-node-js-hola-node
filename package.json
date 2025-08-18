@@ -1,0 +1,16 @@
+{
+  "name": "hello-world-node-server",
+  "version": "1.0.0",
+  "description": "A simple Hello World Node.js server with browser detection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["nodejs", "server", "hello-world", "browser-detection"],
+  "author": "Gabriel Osemberg",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
